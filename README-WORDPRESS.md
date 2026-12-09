@@ -9,7 +9,7 @@ Home; About Us; Services; five service categories; 17 individual service pages; 
 Original SVG artwork is included for web solutions, performance marketing, social content, branding, video production, team collaboration, digital growth and portfolio concepts. Images are illustrative brand creatives, not photographs of the company or proof of client projects. Replace with approved photography and case-study images when available.
 
 ## Enquiry forms
-Contact and quote forms submit through WordPress admin-post.php, include a nonce and honeypot field, sanitize inputs and send an email to the WordPress site's configured Administration Email Address. Configure reliable SMTP/email delivery in WordPress and test both forms before launch.
+Contact and quote forms submit through WordPress admin-post.php, include a nonce and honeypot field, sanitize inputs and send an email to Sandeepkoli308@gmail.com. Configure reliable SMTP/email delivery in WordPress and test both forms before launch.
 
 ## On-page SEO included
 - Page-specific SEO title tags for core service pages.
@@ -39,3 +39,9 @@ If Yoast SEO, Rank Math or All in One SEO is active, the theme suppresses its ow
 - Complete Privacy Policy and Terms for the actual legal entity, jurisdiction, cookies and data practices; obtain legal review.
 - Configure an SEO plugin if desired, submit the XML sitemap to Google Search Console, and verify indexing.
 - Test page links, mobile navigation, keyboard focus, skip link, reduced-motion behaviour, accessibility, page speed and analytics.\n- Publish reviewed blog posts; the Insights page now automatically lists published WordPress posts and otherwise displays clearly labelled editorial topics.\n- Submit both contact and quote forms from the public site after SMTP is configured; verify receipt at the configured WordPress administrator email and confirm the success/error messages.
+
+## Contact and lead forms
+- Public contact email: Sandeepkoli308@gmail.com.
+- Website enquiry emails are sent to that address through WordPress wp_mail(); configure SMTP and test delivery.
+- Contact page embeds the Feedback & Experience Google Form.
+- Get a Quote page embeds the Project Requirement / Lead Generation Google Form. Both forms also have links to open in a new tab.
