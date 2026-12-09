@@ -197,3 +197,25 @@ function wbt_schema_jsonld(){
  echo '<script type="application/ld+json">'.wp_json_encode($schema,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'. "\n";
 }
 add_action('wp_head','wbt_schema_jsonld',30);
+
+/* Secure enquiry form handler. Uses the WordPress site's configured mail transport. */
+function wbt_handle_enquiry(){
+ if(!isset($_POST['wbt_enquiry_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wbt_enquiry_nonce'])),'wbt_enquiry')) wp_die('Security check failed. Please go back and try again.');
+ if(!empty($_POST['wbt_website'])) wp_die('Submission rejected.');
+ $name=sanitize_text_field(wp_unslash($_POST['name']??''));
+ $email=sanitize_email(wp_unslash($_POST['email']??''));
+ $company=sanitize_text_field(wp_unslash($_POST['company']??''));
+ $service=sanitize_text_field(wp_unslash($_POST['service']??''));
+ $message=sanitize_textarea_field(wp_unslash($_POST['message']??''));
+ if(!$name || !is_email($email) || !$message) wp_die('Please provide your name, a valid email and project details.');
+ $to=get_option('admin_email');
+ $subject='New website enquiry - '.$name;
+ $body="Name: {$name}\nEmail: {$email}\nCompany / website: {$company}\nService: {$service}\n\nProject details:\n{$message}";
+ $headers=['Reply-To: '.$name.' <'.$email.'>'];
+ $sent=wp_mail($to,$subject,$body,$headers);
+ $target=wp_get_referer() ?: home_url('/contact/');
+ wp_safe_redirect(add_query_arg('enquiry',$sent?'sent':'error',$target));
+ exit;
+}
+add_action('admin_post_nopriv_wbt_enquiry','wbt_handle_enquiry');
+add_action('admin_post_wbt_enquiry','wbt_handle_enquiry');
