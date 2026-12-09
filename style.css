@@ -45,3 +45,26 @@ Text Domain: webuildtogether
 .article-content img{max-width:100%;height:auto;border-radius:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:800px){.primary-nav{max-height:calc(100vh - 90px);overflow-y:auto}.primary-nav.open{box-shadow:0 12px 24px #032a5d16}.nav-menu a{display:block;padding:8px 0}}
+
+/* Refined agency presentation and embedded lead forms */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 48%,#0b6d83 0,transparent 28%),linear-gradient(120deg,#03152f 0%,#032a5d 55%,#064b70 100%)}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #7ce7e033;border-radius:50%;width:520px;height:520px;right:-160px;top:-190px}
+.hero:after{width:390px;height:390px;right:-95px;top:-125px}
+.hero-grid{position:relative;z-index:1}
+.hero-art{position:relative;height:390px;background-image:url('assets/images/hero-creative.svg');background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 24px 35px #00142b55)}
+.hero h1{max-width:720px;letter-spacing:-.055em}
+.hero p{max-width:590px}
+.hero .btn-primary{box-shadow:0 10px 25px #00b8b844}
+.section-head h2{max-width:800px}
+.card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #032a5d16;border-color:#a9d9dc}
+.grid-3 .card{height:100%}
+.page-hero{background:radial-gradient(circle at 88% 12%,#00b8b81b,transparent 25%),linear-gradient(135deg,#eaf5fa,#f8fcfd)}
+.page-hero .container{position:relative}
+.cta{position:relative;overflow:hidden;background:linear-gradient(120deg,#032a5d,#07516f)}
+.cta:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #00b8b855;border-radius:50%;right:-70px;top:-90px;box-shadow:0 0 0 28px #00b8b811,0 0 0 58px #00b8b808}
+.external-form-links{margin-top:26px;padding:20px;border-radius:14px;background:var(--ice)}
+.external-form-links h3{margin:0 0 6px}
+.google-form-wrap{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 36px #032a5d10}
+.google-form-wrap iframe{display:block;width:100%;height:1000px;border:0;background:#fff}
+@media(max-width:800px){.hero-art{height:280px}.google-form-wrap iframe{height:1100px}.hero{padding:58px 0}.hero h1{font-size:clamp(2.5rem,12vw,4rem)}}
