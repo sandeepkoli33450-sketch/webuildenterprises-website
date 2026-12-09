@@ -208,7 +208,7 @@ function wbt_handle_enquiry(){
  $service=sanitize_text_field(wp_unslash($_POST['service']??''));
  $message=sanitize_textarea_field(wp_unslash($_POST['message']??''));
  if(!$name || !is_email($email) || !$message) wp_die('Please provide your name, a valid email and project details.');
- $to=get_option('admin_email');
+ $to='Sandeepkoli308@gmail.com';
  $subject='New website enquiry - '.$name;
  $body="Name: {$name}\nEmail: {$email}\nCompany / website: {$company}\nService: {$service}\n\nProject details:\n{$message}";
  $headers=['Reply-To: '.$name.' <'.$email.'>'];
