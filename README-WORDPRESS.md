@@ -34,8 +34,8 @@ If Yoast SEO, Rank Math or All in One SEO is active, the theme suppresses its ow
 ## Pre-launch checks
 - Confirm phone number and email address; the currently displayed email is a placeholder until verified.
 - Configure SMTP and test enquiry delivery.
-- Replace illustrative portfolio cards with approved client projects and verified outcomes.
+- Replace illustrative portfolio cards with approved client projects and verified outcomes. Until then, keep all concept labels visible.\n- Replace the About-page collaboration illustration with an approved team/founder photograph if one is available; do not present artwork as a real team photo.
 - Publish reviewed blog articles; insight cards are topic ideas, not published articles.
 - Complete Privacy Policy and Terms for the actual legal entity, jurisdiction, cookies and data practices; obtain legal review.
 - Configure an SEO plugin if desired, submit the XML sitemap to Google Search Console, and verify indexing.
-- Test page links, mobile navigation, accessibility, page speed and analytics.
+- Test page links, mobile navigation, keyboard focus, skip link, reduced-motion behaviour, accessibility, page speed and analytics.\n- Publish reviewed blog posts; the Insights page now automatically lists published WordPress posts and otherwise displays clearly labelled editorial topics.\n- Submit both contact and quote forms from the public site after SMTP is configured; verify receipt at the configured WordPress administrator email and confirm the success/error messages.
