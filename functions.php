@@ -219,3 +219,12 @@ function wbt_handle_enquiry(){
 }
 add_action('admin_post_nopriv_wbt_enquiry','wbt_handle_enquiry');
 add_action('admin_post_wbt_enquiry','wbt_handle_enquiry');
+
+function wbt_article_schema(){
+ if(wbt_seo_plugin_active() || !is_singular('post')) return;
+ global $post;
+ $data=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>get_the_title($post),'datePublished'=>get_the_date('c',$post),'dateModified'=>get_the_modified_date('c',$post),'mainEntityOfPage'=>get_permalink($post),'publisher'=>['@type'=>'Organization','name'=>'Webuildtogether','url'=>home_url('/')]];
+ if(has_post_thumbnail($post)) $data['image']=[get_the_post_thumbnail_url($post,'full')];
+ echo '<script type="application/ld+json">'.wp_json_encode($data,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'. "\n";
+}
+add_action('wp_head','wbt_article_schema',31);
