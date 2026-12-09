@@ -14,3 +14,18 @@ Text Domain: webuildtogether
 /* Complete multi-page layouts */
 .text-link{font-weight:800;color:#008d91}.page-hero p{max-width:760px;color:var(--slate);font-size:1.08rem}.prose ul{padding-left:22px}.prose li{margin:8px 0}.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}.faq-item h3{margin:0 0 8px}.image-placeholder{min-height:300px;border-radius:22px;display:flex;align-items:end;padding:25px;background-color:var(--ice);background-size:cover;background-position:center;overflow:hidden;box-shadow:0 15px 40px #032a5d16}.image-placeholder span{background:#032a5de8;color:white;padding:12px 16px;border-radius:12px;font-weight:800}.image-team{background-image:url('assets/images/dummy-team.svg')}.image-service{background-image:url('assets/images/dummy-growth.svg')}.image-contact{min-height:180px;background-image:url('assets/images/dummy-team.svg')}.portfolio-art{background-size:cover;background-position:center;display:flex;align-items:end;padding:18px;min-height:190px;color:#fff!important}.portfolio-art span{background:#032a5de8;padding:8px 12px;border-radius:10px;font-size:1rem}.portfolio-art-1{background-image:url('assets/images/dummy-portfolio.svg')}.portfolio-art-2{background-image:url('assets/images/dummy-growth.svg')}.portfolio-art-3{background-image:url('assets/images/dummy-team.svg')}.wbt-form{display:grid;gap:14px}.wbt-form label{display:grid;gap:6px;font-weight:700;color:var(--navy)}.wbt-form input,.wbt-form select,.wbt-form textarea{width:100%;border:1px solid #bdceda;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:white}.wbt-form small{font-size:.78rem;color:var(--slate)}.wbt-form button{border:0;cursor:pointer}.site-footer .brand{margin-bottom:12px}
 @media(max-width:800px){.image-placeholder{min-height:230px}.page-hero{padding:52px 0}.wbt-form{gap:12px}}
+
+/* Creative imagery, accessible form states and SEO-friendly content presentation */
+.showcase-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:18px;background:var(--ice)}
+.image-placeholder{position:relative;isolation:isolate}
+.image-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.image-placeholder span{position:relative;z-index:1}
+.image-service{background-image:none}
+.image-service img{border-radius:22px}
+.wbt-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-notice{padding:13px 16px;border-radius:10px;background:#fff2e8;color:#8a3c08;border:1px solid #f1c49e}
+.form-notice.success{background:#e8f8f3;color:#075d4d;border-color:#a8ddcf}
+.wbt-form button:focus-visible,.wbt-form input:focus-visible,.wbt-form select:focus-visible,.wbt-form textarea:focus-visible{outline:3px solid #00B8B8;outline-offset:2px}
+.page-hero .kicker{color:#007d83}
+.card h3{margin-top:12px}
+@media(max-width:800px){.showcase-image{aspect-ratio:16/11}.image-placeholder{min-height:230px}}
