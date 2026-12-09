@@ -93,3 +93,107 @@ function wbt_seed_site_pages(){
  update_option('wbt_pages_seeded',1);
 }
 add_action('admin_init','wbt_seed_site_pages');
+
+
+/* Lightweight on-page SEO. Defer to a dedicated SEO plugin when one is active. */
+function wbt_seo_plugin_active(){
+ return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION');
+}
+function wbt_seo_meta(){
+ if(wbt_seo_plugin_active()) return;
+ if(!is_singular()) return;
+ global $post;
+ $slug=$post ? $post->post_name : '';
+ $descriptions=[
+  'home'=>'Webuildtogether helps startups and businesses grow with website design, e-commerce, SEO, Google Ads, social media marketing and creative services.',
+  'about'=>'Meet Webuildtogether, a digital growth partner bringing website development, digital marketing and creative services together for ambitious businesses.',
+  'services'=>'Explore Webuildtogether digital services: web design and development, e-commerce, SEO, paid advertising, social media, branding and content.',
+  'web-solutions'=>'Explore website design, WordPress development, e-commerce website creation and ongoing website maintenance from Webuildtogether.',
+  'digital-marketing'=>'Plan and manage digital marketing with strategy, campaign planning and lead generation aligned to your business goals.',
+  'performance-marketing'=>'Improve digital campaign performance with SEO, Google Ads and Meta Ads planned around relevant audiences and measurable goals.',
+  'social-media-content'=>'Build your brand presence with social media management, social media marketing and content creation services.',
+  'creative-branding'=>'Develop a distinctive brand identity with logo design, graphic design, video production and influencer marketing.',
+  'website-design'=>'Get a clear, responsive website design that presents your business professionally and guides visitors towards meaningful action.',
+  'website-development'=>'Build a responsive, maintainable business website with Webuildtogether website development services.',
+  'ecommerce-website'=>'Create an e-commerce website with product pages, shopping journeys, cart and checkout planning tailored to your business.',
+  'website-maintenance'=>'Keep your business website updated and supported with planned WordPress maintenance and website care.',
+  'digital-marketing-strategy'=>'Build a practical digital marketing strategy connecting your audience, positioning, channels and business objectives.',
+  'seo'=>'Improve your website search visibility with technical SEO, on-page optimisation, keyword planning and useful content recommendations.',
+  'google-ads'=>'Reach people searching for your products or services with Google Ads and PPC campaign planning and management.',
+  'meta-ads'=>'Connect with relevant audiences through Facebook and Instagram advertising campaigns planned around your marketing goals.',
+  'social-media-management'=>'Build a consistent social presence with social media calendars, publishing coordination and channel management.',
+  'social-media-marketing'=>'Strengthen brand awareness and audience engagement with a focused social media marketing strategy.',
+  'content-creation'=>'Create useful, on-brand digital content for your website, social media channels and marketing campaigns.',
+  'branding-logo-design'=>'Create a memorable brand identity with logo design, colour direction, typography and practical brand guidance.',
+  'graphic-design'=>'Communicate clearly with professional graphic design for digital campaigns, social media and print materials.',
+  'video-production'=>'Tell your brand story with video production, creative planning, editing and platform-ready video assets.',
+  'influencer-marketing'=>'Plan creator partnerships and influencer marketing campaigns that connect your brand with relevant communities.',
+  'lead-generation'=>'Create a clearer path from audience interest to qualified enquiries with lead generation strategy and campaigns.',
+  'marketing-strategy'=>'Connect your business positioning, audience, marketing channels and goals with a practical marketing strategy.',
+  'our-work'=>'Explore Webuildtogether website, marketing and creative project concepts. Contact us for approved examples relevant to your brief.',
+  'industries'=>'Explore digital solutions for e-commerce, real estate, healthcare, education, hospitality, startups, professional services and B2B.',
+  'process'=>'See how Webuildtogether approaches digital projects through discovery, strategy, execution and ongoing improvement.',
+  'insights'=>'Read Webuildtogether insights on website development, SEO, digital marketing, social media, e-commerce and branding.',
+  'contact'=>'Contact Webuildtogether to discuss website design, digital marketing, SEO, creative services or your next business project.',
+  'get-a-quote'=>'Request a Webuildtogether project quote for website design, e-commerce, digital marketing, SEO, paid ads or creative services.',
+  'faq'=>'Find answers about Webuildtogether services, project planning, website development, digital marketing and enquiries.'
+ ];
+ $description=$descriptions[$slug] ?? (has_excerpt($post) ? wp_strip_all_tags(get_the_excerpt($post)) : get_bloginfo('description'));
+ $description=wp_trim_words(wp_strip_all_tags($description),28,'');
+ $url=get_permalink($post);
+ $title=wp_get_document_title();
+ echo '<meta name="description" content="'.esc_attr($description).'">'. "\n";
+ echo '<link rel="canonical" href="'.esc_url($url).'">'. "\n";
+ echo '<meta property="og:type" content="website">'. "\n";
+ echo '<meta property="og:title" content="'.esc_attr($title).'">'. "\n";
+ echo '<meta property="og:description" content="'.esc_attr($description).'">'. "\n";
+ echo '<meta property="og:url" content="'.esc_url($url).'">'. "\n";
+ echo '<meta name="twitter:card" content="summary_large_image">'. "\n";
+ echo '<meta name="twitter:title" content="'.esc_attr($title).'">'. "\n";
+ echo '<meta name="twitter:description" content="'.esc_attr($description).'">'. "\n";
+}
+add_action('wp_head','wbt_seo_meta',2);
+
+function wbt_document_title($title){
+ if(is_front_page()) return 'Webuildtogether | Website Design & Digital Marketing Agency';
+ if(!is_singular()) return $title;
+ $post=get_queried_object();
+ if(!$post || empty($post->post_name)) return $title;
+ $titles=[
+  'website-design'=>'Website Design Services',
+  'website-development'=>'Website Development Services',
+  'ecommerce-website'=>'E-commerce Website Development',
+  'website-maintenance'=>'Website Maintenance Services',
+  'seo'=>'SEO Services',
+  'google-ads'=>'Google Ads & PPC Management',
+  'meta-ads'=>'Meta Ads Management',
+  'social-media-management'=>'Social Media Management',
+  'social-media-marketing'=>'Social Media Marketing',
+  'content-creation'=>'Content Creation Services',
+  'branding-logo-design'=>'Branding & Logo Design',
+  'graphic-design'=>'Graphic Design Services',
+  'video-production'=>'Video Production Services',
+  'influencer-marketing'=>'Influencer Marketing',
+  'lead-generation'=>'Lead Generation Services',
+  'contact'=>'Contact Webuildtogether',
+  'get-a-quote'=>'Get a Digital Project Quote'
+ ];
+ $base=$titles[$post->post_name] ?? get_the_title($post);
+ return $base.' | Webuildtogether';
+}
+add_filter('pre_get_document_title','wbt_document_title',20);
+
+/* Organization and website structured data; no unverified address, ratings or claims. */
+function wbt_schema_jsonld(){
+ if(wbt_seo_plugin_active()) return;
+ $home=home_url('/');
+ $schema=[
+  '@context'=>'https://schema.org',
+  '@graph'=>[
+   ['@type'=>'Organization','@id'=>$home.'#organization','name'=>'Webuildtogether','url'=>$home,'description'=>'Digital growth agency offering website design and development, digital marketing, performance marketing, social media, content and creative services.'],
+   ['@type'=>'WebSite','@id'=>$home.'#website','url'=>$home,'name'=>'Webuildtogether','publisher'=>['@id'=>$home.'#organization'],'inLanguage'=>'en']
+  ]
+ ];
+ echo '<script type="application/ld+json">'.wp_json_encode($schema,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'. "\n";
+}
+add_action('wp_head','wbt_schema_jsonld',30);
