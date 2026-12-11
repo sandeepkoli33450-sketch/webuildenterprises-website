@@ -73,3 +73,33 @@ Text Domain: webuildtogether
 /* Official site logo sizing */
 .custom-logo-link{display:inline-flex;align-items:center;line-height:0}.custom-logo{display:block;width:auto;max-width:260px;max-height:64px;object-fit:contain}.footer-brand .custom-logo{max-width:280px;max-height:82px}.footer-brand .custom-logo-link{filter:drop-shadow(0 2px 8px #0004)}
 @media(max-width:800px){.custom-logo{max-width:210px;max-height:54px}.footer-brand .custom-logo{max-width:240px;max-height:68px}}
+
+
+/* Brand lockup: fixed flex sizing prevents the logo from stretching the header. */
+.site-header{width:100%;min-width:0}
+.site-header .header-inner{min-height:82px;gap:clamp(12px,1.6vw,24px);flex-wrap:nowrap}
+.site-header .brand{flex:0 0 clamp(190px,22vw,258px);width:clamp(190px,22vw,258px);min-width:0;max-width:258px;display:flex;align-items:center;line-height:0}
+.site-header .brand-logo{display:block;width:100%;height:auto;max-height:58px;object-fit:contain;object-position:left center;flex:0 0 auto}
+.site-header .primary-nav{flex:1 1 auto;min-width:0}
+.site-header .nav-menu{justify-content:flex-end;align-items:center;gap:clamp(10px,1.35vw,21px);flex-wrap:nowrap}
+.site-header .nav-menu a{white-space:nowrap;font-size:clamp(.78rem,.88vw,.91rem)}
+.site-header .header-cta{flex:0 0 auto;white-space:nowrap;padding:11px 17px}
+.footer-brand{display:block;width:min(100%,330px);padding:8px 12px;background:#fff;border-radius:12px;line-height:0}
+.footer-brand .brand-logo{display:block;width:100%;height:auto;max-height:74px;object-fit:contain}
+@media(max-width:1020px){
+ .site-header .header-inner{min-height:74px;justify-content:space-between}
+ .site-header .brand{flex-basis:220px;width:220px}
+ .site-header .brand-logo{max-height:54px}
+ .site-header .menu-toggle{display:block;flex:0 0 auto}
+ .site-header .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;background:#fff;padding:14px max(20px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);box-shadow:0 14px 24px #032a5d16}
+ .site-header .primary-nav.open{display:block}
+ .site-header .nav-menu{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ .site-header .nav-menu a{display:block;padding:9px 0;font-size:.95rem}
+ .site-header .header-cta{display:none}
+}
+@media(max-width:480px){
+ .site-header .header-inner{min-height:68px;gap:10px}
+ .site-header .brand{flex-basis:min(68vw,210px);width:min(68vw,210px)}
+ .site-header .brand-logo{max-height:48px}
+ .footer-brand{width:min(100%,290px)}
+}
