@@ -347,7 +347,7 @@ function wbt_seed_editorial_drafts(){
 <h2>How to investigate cart abandonment</h2>
 <ul><li>Review analytics to identify the step where shoppers leave.</li><li>Place a test order on desktop and mobile.</li><li>Check delivery, tax and payment information for clarity.</li><li>Review product pages for missing details.</li><li>Confirm checkout errors and order notifications are handled correctly.</li></ul>
 <h2>How Webuildtogether can help</h2>
-<p>Our e-commerce website service can help with storefront structure, product-page design, shopping journeys, cart and checkout planning, and agreed payment or shipping integrations. The best improvements depend on the platform, customer feedback and evidence from the store's own analytics.</p>
+<p>Our e-commerce website service can help with storefront structure, product-page design, shopping journeys, cart and checkout planning, and agreed payment or shipping integrations. The best improvements depend on the platform, customer feedback and evidence from the store\'s own analytics.</p>
 <p>A smoother checkout is built by finding and removing real points of friction, one step at a time.</p>
 <p><a href="/get-a-quote/">Talk to Webuildtogether about your e-commerce website.</a></p>'
   ],
@@ -374,21 +374,21 @@ function wbt_seed_editorial_drafts(){
 <h2>How Webuildtogether can help</h2>
 <p>Webuildtogether can support brand identity and logo direction, graphic design, content creation and marketing strategy. The scope may include a visual system, practical brand-use guidance, campaign creative and a channel plan aligned to your business priorities.</p>
 <p>A consistent brand helps every customer touchpoint feel connected. Start with clarity, document the essentials and apply them steadily.</p>
-<p><a href="/get-a-quote/">Discuss branding and marketing strategy with Webuildtogether.</a></p>'
+<p><a href="/get-a-quote/">Discuss branding and marketing strategy with Webuildtogether.</a></p>\'
   ]
  ];
 
  foreach($articles as $article){
-  $existing=get_page_by_path($article['slug'],OBJECT,'post');
+  $existing=get_page_by_path($article[\'slug\'],OBJECT,\'post\');
   if($existing) continue;
-  $category=term_exists($article['category'],'category');
-  if(!$category) $category=wp_insert_term($article['category'],'category');
-  $category_id=is_array($category)?(int)$category['term_id']:(is_int($category)?$category:0);
+  $category=term_exists($article[\'category\'],\'category\');
+  if(!$category) $category=wp_insert_term($article[\'category\'],\'category\');
+  $category_id=is_array($category)?(int)$category[\'term_id\']:(is_int($category)?$category:0);
   $post_id=wp_insert_post([
-   'post_type'=>'post','post_status'=>'draft','post_title'=>$article['title'],
-   'post_name'=>$article['slug'],'post_excerpt'=>$article['excerpt'],
-   'post_content'=>trim($article['content']),'post_category'=>$category_id?[$category_id]:[],
-   'comment_status'=>'closed'
+   \'post_type\'=>\'post\',\'post_status\'=>\'draft\',\'post_title\'=>$article[\'title\'],
+   \'post_name\'=>$article[\'slug\'],\'post_excerpt\'=>$article[\'excerpt\'],
+   \'post_content\'=>trim($article[\'content\']),\'post_category\'=>$category_id?[$category_id]:[],
+   \'comment_status\'=>\'closed'
   ],true);
   if(!is_wp_error($post_id) && $post_id){
    update_post_meta($post_id,'_wbt_editorial_draft','1');
