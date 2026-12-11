@@ -98,3 +98,15 @@ img { height:auto; }
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(hover:none){.card:hover,.btn:hover,.nav-menu a:hover{transform:none}.card:hover .showcase-image{transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-grid>div:first-child,.hero-art,.cta:after{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.nav-menu a,.btn,.card,.showcase-image,.icon,.image-placeholder img{transition:none!important}}
+
+/* Page-specific creative library and portfolio imagery */
+.portfolio-art-1{background-image:url('assets/images/web-experience.webp')}
+.portfolio-art-2{background-image:url('assets/images/digital-marketing.webp')}
+.portfolio-art-3{background-image:url('assets/images/brand-identity.webp')}
+.category-visual{max-height:360px;margin:0 0 34px;background:#eaf5fa}
+.category-visual img{width:100%;height:360px;object-fit:cover;display:block}
+.card .showcase-image{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.image-service{background-image:none}
+.image-team{background-image:none}
+.image-placeholder img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.category-visual img{height:230px}.category-visual{margin-bottom:24px}}
