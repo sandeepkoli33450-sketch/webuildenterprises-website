@@ -259,3 +259,22 @@ function wbt_article_schema(){
  echo '<script type="application/ld+json">'.wp_json_encode($data,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'. "\n";
 }
 add_action('wp_head','wbt_article_schema',31);
+
+
+/* Restore the privacy page if it is missing; content is rendered by the page template. */
+function wbt_restore_privacy_page(){
+ if(get_option('wbt_privacy_page_repair_v1')) return;
+ $existing=get_page_by_path('privacy-policy',OBJECT,'page');
+ if(!$existing){
+  wp_insert_post([
+   'post_type'=>'page',
+   'post_status'=>'publish',
+   'post_title'=>'Privacy Policy',
+   'post_name'=>'privacy-policy',
+   'post_content'=>'',
+   'post_excerpt'=>'How Webuildtogether handles information submitted through this website.'
+  ]);
+ }
+ update_option('wbt_privacy_page_repair_v1',1);
+}
+add_action('admin_init','wbt_restore_privacy_page');
