@@ -217,6 +217,17 @@ function wbt_schema_jsonld(){
 }
 add_action('wp_head','wbt_schema_jsonld',30);
 
+/* Hide the untouched WordPress starter post from the public Insights feed. */
+function wbt_remove_default_starter_post(){
+ if(get_option('wbt_default_post_reviewed')) return;
+ $starter=get_page_by_path('hello-world',OBJECT,'post');
+ if($starter && $starter->post_title==='Hello world!' && trim(wp_strip_all_tags($starter->post_content))==='Welcome to WordPress. This is your first post. Edit or delete it, then start writing.'){
+  wp_trash_post($starter->ID);
+ }
+ update_option('wbt_default_post_reviewed',1);
+}
+add_action('admin_init','wbt_remove_default_starter_post');
+
 /* Secure enquiry form handler. Uses the WordPress site's configured mail transport. */
 function wbt_handle_enquiry(){
  if(!isset($_POST['wbt_enquiry_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wbt_enquiry_nonce'])),'wbt_enquiry')) wp_die('Security check failed. Please go back and try again.');
