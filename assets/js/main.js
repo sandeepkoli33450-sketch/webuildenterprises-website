@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const revealItems=document.querySelectorAll('.section .section-head,.section .card,.section .cta,.page-hero .container');
  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  revealItems.forEach(item=>item.classList.add('reveal'));
+  revealItems.forEach((item,index)=>{item.classList.add('reveal');if(item.classList.contains('card'))item.style.transitionDelay=(Math.min(index%4,3)*70)+'ms';});
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
   revealItems.forEach(item=>observer.observe(item));
  }
