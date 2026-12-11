@@ -25,3 +25,33 @@ Text Domain: webuildtogether
 .article-featured-image{margin:0 0 28px}.article-featured-image img{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:20px}.article-content{font-size:1.05rem}.article-content h2,.article-content h3{margin-top:1.6em}.article-cta{margin-top:42px;padding:28px;border-radius:20px;background:var(--ice)}.article-cta h2{margin-top:0}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px;font-weight:800;box-shadow:0 4px 18px #032a5d22}.skip-link:focus{top:12px}.primary-nav a{display:inline-block;padding:7px 0}.menu-toggle:focus-visible,.btn:focus-visible,.text-link:focus-visible{outline:3px solid var(--teal);outline-offset:4px}.wbt-form input:focus,.wbt-form select:focus,.wbt-form textarea:focus{border-color:#008d91;box-shadow:0 0 0 3px #00b8b822}.wbt-form button:disabled{opacity:.65;cursor:wait}.article-content img{max-width:100%;height:auto;border-radius:14px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 48%,#0b6d83 0,transparent 28%),linear-gradient(120deg,#03152f 0%,#032a5d 55%,#064b70 100%)}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #7ce7e033;border-radius:50%;width:520px;height:520px;right:-160px;top:-190px}.hero:after{width:390px;height:390px;right:-95px;top:-125px}.hero-grid{position:relative;z-index:1}.hero-art{position:relative;height:390px;background-image:url('assets/images/hero-creative.svg');background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 24px 35px #00142b55)}.hero h1{max-width:720px;letter-spacing:-.055em}.hero p{max-width:590px}.hero .btn-primary{box-shadow:0 10px 25px #00b8b844}.section-head h2{max-width:800px}.card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #032a5d16;border-color:#a9d9dc}.grid-3 .card{height:100%}.page-hero{background:radial-gradient(circle at 88% 12%,#00b8b81b,transparent 25%),linear-gradient(135deg,#eaf5fa,#f8fcfd)}.page-hero .container{position:relative}.cta{position:relative;overflow:hidden;background:linear-gradient(120deg,#032a5d,#07516f)}.cta:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #00b8b855;border-radius:50%;right:-70px;top:-90px;box-shadow:0 0 0 28px #00b8b811,0 0 0 58px #00b8b808}.external-form-links{margin-top:26px;padding:20px;border-radius:14px;background:var(--ice)}.external-form-links h3{margin:0 0 6px}.google-form-wrap{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 36px #032a5d10}.google-form-wrap iframe{display:block;width:100%;height:1000px;border:0;background:#fff}@media(max-width:800px){.hero-art{height:280px}.google-form-wrap iframe{height:1100px}.hero{padding:58px 0}.hero h1{font-size:clamp(2.5rem,12vw,4rem)}}
+
+
+/* Global image containment and consistent full-resolution brand artwork. */
+img, video, iframe { max-width:100%; }
+img { height:auto; }
+.brand { min-width:0; }
+.brand > .custom-logo-link,
+.footer-brand > .custom-logo-link { display:flex; align-items:center; flex:0 1 auto; min-width:0; max-width:100%; line-height:0; }
+.brand .custom-logo,
+.footer-brand .custom-logo { display:block; width:auto; height:auto; max-width:min(220px, 100%); max-height:68px; object-fit:contain; object-position:left center; }
+.header-inner { min-width:0; }
+.primary-nav { min-width:0; }
+.nav-menu { flex-wrap:nowrap; }
+.hero-art { width:100%; min-width:0; max-width:100%; overflow:hidden; background-size:contain; }
+.showcase-image, .category-visual img, .article-featured-image img { max-width:100%; height:auto; }
+.image-placeholder { width:100%; min-width:0; }
+.image-placeholder img { width:100%; height:100%; max-width:none; object-fit:cover; }
+.footer-brand { min-width:0; }
+.footer-brand .custom-logo { max-width:230px; max-height:72px; }
+@media(max-width:1100px) {
+  .brand .custom-logo { max-width:205px; max-height:64px; }
+}
+@media(max-width:800px) {
+  .brand .custom-logo { max-width:175px; max-height:58px; }
+  .footer-brand .custom-logo { max-width:220px; max-height:68px; }
+  .hero-art { height:280px; }
+}
+@media(max-width:480px) {
+  .brand .custom-logo { max-width:150px; max-height:50px; }
+}
