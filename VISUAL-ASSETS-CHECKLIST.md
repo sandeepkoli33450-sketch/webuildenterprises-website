@@ -34,6 +34,17 @@ All new SVG artwork is original, scalable and lightweight. The six existing WebP
 - [x] Six concept cards use distinct visual treatments from the existing creative set.
 - [x] All portfolio entries remain clearly marked as demo concepts, not client work.
 
+
+## Insights editorial preparation
+- [x] Five problem-solving article drafts prepared in the theme's one-time WordPress draft seeder.
+- [x] Draft 1 — Website visitors but no enquiries (Website Development).
+- [x] Draft 2 — Posting every day but no customers (Social Media Marketing).
+- [x] Draft 3 — Ad spend but no quality leads (Performance Marketing).
+- [x] Draft 4 — Cart abandonment (E-commerce).
+- [x] Draft 5 — Inconsistent branding (Branding & Marketing Strategy).
+- [ ] Deploy the latest `main` branch theme and load WordPress admin once to create the five unpublished drafts.
+- [ ] Review article copy, add approved featured images, then publish on the chosen schedule.
+
 ## Verification still pending
 - [ ] Deploy the latest `main` branch theme to GoDaddy.
 - [ ] Confirm the new SVG and WebP assets load on the live site.
