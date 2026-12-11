@@ -8,6 +8,19 @@ function wbt_setup(){
 }
 add_action('after_setup_theme','wbt_setup');
 
+/* Render the selected Site Identity logo from its original full-size attachment. */
+function wbt_brand_logo(){
+ $logo_id=(int)get_theme_mod('custom_logo');
+ if(!$logo_id) return false;
+ $image=wp_get_attachment_image_src($logo_id,'full');
+ if(!$image || empty($image[0])) return false;
+ $alt=get_post_meta($logo_id,'_wp_attachment_image_alt',true);
+ if(!$alt) $alt=get_bloginfo('name');
+ echo '<a class="custom-logo-link" href="'.esc_url(home_url('/')).'" rel="home"><img class="custom-logo" src="'.esc_url($image[0]).'" alt="'.esc_attr($alt).'" width="'.(int)$image[1].'" height="'.(int)$image[2].'" decoding="async"></a>';
+ return true;
+}
+
+
 function wbt_assets(){
  wp_enqueue_style('wbt-fonts','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap',[],null);
  wp_enqueue_style('wbt-style',get_stylesheet_uri(),['wbt-fonts'],'1.1.0');
