@@ -8,8 +8,14 @@ function wbt_setup(){
 }
 add_action('after_setup_theme','wbt_setup');
 
-/* Render the selected Site Identity logo from its original full-size attachment. */
+/* Prefer the original logo committed in the theme; retain Site Identity as a fallback. */
 function wbt_brand_logo(){
+ $logo_path=get_theme_file_path('/assets/images/webuildtogether-logo.svg');
+ if(is_readable($logo_path)){
+  $logo_url=get_theme_file_uri('/assets/images/webuildtogether-logo.svg');
+  echo '<a class="custom-logo-link" href="'.esc_url(home_url('/')).'" rel="home"><img class="custom-logo" src="'.esc_url($logo_url).'" alt="'.esc_attr('Webuildtogether — Digital Marketing & Web Development').'" width="260" height="80" decoding="async"></a>';
+  return true;
+ }
  $logo_id=(int)get_theme_mod('custom_logo');
  if(!$logo_id) return false;
  $image=wp_get_attachment_image_src($logo_id,'full');
