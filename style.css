@@ -110,3 +110,10 @@ img { height:auto; }
 .image-team{background-image:none}
 .image-placeholder img{width:100%;height:100%;object-fit:cover}
 @media(max-width:800px){.category-visual img{height:230px}.category-visual{margin-bottom:24px}}
+
+.portfolio-art-1{background-image:url('assets/images/web-experience.webp')}
+.portfolio-art-2{background-image:url('assets/images/strategy-roadmap.webp')}
+.portfolio-art-3{background-image:url('assets/images/brand-identity.webp')}
+.portfolio-art-4{background-image:url('assets/images/digital-marketing.webp')}
+.portfolio-art-5{background-image:url('assets/images/digital-partnership.webp')}
+.portfolio-art-6{background-image:url('assets/images/hero-growth.webp')}
