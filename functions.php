@@ -278,3 +278,44 @@ function wbt_restore_privacy_page(){
  update_option('wbt_privacy_page_repair_v1',1);
 }
 add_action('admin_init','wbt_restore_privacy_page');
+
+
+/* Render the visitor assistant through wp_footer, outside the footer layout. */
+function wbt_render_visitor_assistant(){
+ if(is_admin()) return;
+ ?>
+ <div class="wbt-chat" id="wbt-chat">
+  <button class="wbt-chat-launcher" type="button" aria-expanded="false" aria-controls="wbt-chat-panel" aria-label="Open Webuildtogether assistant">
+   <span class="wbt-bot" aria-hidden="true"><span class="wbt-bot-antenna"></span><span class="wbt-bot-eye wbt-bot-eye-left"></span><span class="wbt-bot-eye wbt-bot-eye-right"></span><span class="wbt-bot-cheek wbt-bot-cheek-left"></span><span class="wbt-bot-cheek wbt-bot-cheek-right"></span><span class="wbt-bot-mouth"></span><span class="wbt-bot-arm wbt-bot-arm-left"></span><span class="wbt-bot-arm wbt-bot-arm-right"></span></span>
+   <span class="wbt-chat-launcher-label">Need a hand?</span>
+  </button>
+  <section class="wbt-chat-panel" id="wbt-chat-panel" aria-label="Webuildtogether visitor assistant" aria-hidden="true" hidden>
+   <div class="wbt-chat-head"><div class="wbt-chat-avatar" aria-hidden="true">✦</div><div><strong>Webuildtogether</strong><small>Your friendly project helper</small></div><button class="wbt-chat-close" type="button" aria-label="Close assistant">×</button></div>
+   <div class="wbt-chat-body">
+    <div class="wbt-chat-welcome"><strong>Hi there! <span aria-hidden="true">👋</span></strong><p>How can we help you grow today?</p></div>
+    <div class="wbt-chat-options">
+     <button type="button" data-chat-mode="lead"><span class="wbt-chat-option-icon">🚀</span><span><strong>Get a project quote</strong><small>Tell us what you're planning</small></span><b>›</b></button>
+     <button type="button" data-chat-mode="message"><span class="wbt-chat-option-icon">💬</span><span><strong>Drop us a message</strong><small>Ask a question or request a callback</small></span><b>›</b></button>
+     <button type="button" data-chat-mode="help"><span class="wbt-chat-option-icon">✨</span><span><strong>What can you help me with?</strong><small>Explore our services</small></span><b>›</b></button>
+    </div>
+    <div class="wbt-chat-help" hidden><strong>Here’s how we can help:</strong><ul><li>Build or improve your business website or online store.</li><li>Generate enquiries with landing pages and digital campaigns.</li><li>Plan Google Ads, Meta Ads and social media content.</li><li>Create branding, graphics and video content.</li><li>Improve website performance and ongoing maintenance.</li></ul><button type="button" class="wbt-chat-back">← Back to options</button></div>
+    <form class="wbt-chat-form" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" hidden>
+     <input type="hidden" name="action" value="wbt_enquiry"><?php wp_nonce_field('wbt_enquiry','wbt_enquiry_nonce'); ?>
+     <input type="hidden" name="service" value="Project quote request">
+     <label class="wbt-chat-form-title" for="wbt-chat-name">Let’s plan your project</label>
+     <label for="wbt-chat-name">Your name<input id="wbt-chat-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name"></label>
+     <label for="wbt-chat-email">Email address<input id="wbt-chat-email" name="email" type="email" autocomplete="email" required maxlength="190" placeholder="you@example.com"></label>
+     <label for="wbt-chat-company">Business / website <span>(optional)</span><input id="wbt-chat-company" name="company" type="text" autocomplete="organization" maxlength="190" placeholder="Business name or website"></label>
+     <label class="wbt-chat-service-label" for="wbt-chat-service">What do you need help with?<select id="wbt-chat-service" name="wbt_chat_service"><option value="">Choose a service</option><option>Website design or development</option><option>E-commerce website</option><option>Digital marketing / lead generation</option><option>Google Ads or Meta Ads</option><option>Social media and content</option><option>Branding and creative design</option><option>Website maintenance</option><option>Not sure yet</option></select></label>
+     <label for="wbt-chat-message">Your message<textarea id="wbt-chat-message" name="message" rows="3" required maxlength="4000" placeholder="A few details about what you need..."></textarea></label>
+     <label class="wbt-chat-honeypot">Leave this field empty<input name="wbt_website" type="text" tabindex="-1" autocomplete="off"></label>
+     <button class="wbt-chat-submit" type="submit">Send enquiry <span>→</span></button>
+     <button class="wbt-chat-back" type="button">← Back to options</button>
+    </form>
+   </div>
+   <div class="wbt-chat-foot">Prefer WhatsApp? <a href="https://wa.me/917982958489" target="_blank" rel="noopener">Chat with our team</a></div>
+  </section>
+ </div>
+ <?php
+}
+add_action('wp_footer','wbt_render_visitor_assistant',5);
