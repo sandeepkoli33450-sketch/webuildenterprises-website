@@ -222,3 +222,11 @@ img { height:auto; }
 #wbt-chat .wbt-chat-foot{border-top:1px solid #edf2f5;padding:11px 17px;color:#6a7c8e;font-size:.75rem}#wbt-chat .wbt-chat-foot a{color:#087e86;font-weight:800}
 @media(max-width:560px){#wbt-chat.wbt-chat{right:13px!important;bottom:13px!important}#wbt-chat .wbt-chat-panel{bottom:64px!important;width:min(370px,calc(100vw - 26px))!important;max-height:calc(100dvh - 92px)!important;border-radius:18px}#wbt-chat .wbt-chat-body{max-height:calc(100dvh - 225px);padding:14px}#wbt-chat .wbt-chat-head{padding:13px 14px}}
 @media(prefers-reduced-motion:reduce){#wbt-chat .wbt-chat-panel{animation:none}.wbt-bot,.wbt-bot-eye{animation:none!important}#wbt-chat .wbt-chat-launcher,#wbt-chat .wbt-chat-options>button{transition:none}}
+
+
+/* Custom Webuildtogether mascot artwork used by the visitor assistant. */
+#wbt-chat .wbt-bot-image{display:block;flex:0 0 52px;width:52px;height:52px;object-fit:contain;overflow:visible;filter:drop-shadow(0 5px 8px rgba(0,184,184,.22));transform-origin:50% 80%;transition:transform .25s ease}
+#wbt-chat .wbt-chat-launcher:hover .wbt-bot-image{transform:translateY(-3px) rotate(-5deg)}
+#wbt-chat.is-open .wbt-bot-image{animation:wbt-bot-wave .65s ease-in-out 2}
+@media(max-width:560px){#wbt-chat .wbt-bot-image{width:46px;height:46px;flex-basis:46px}}
+@media(prefers-reduced-motion:reduce){#wbt-chat .wbt-bot-image{animation:none!important;transition:none}}
