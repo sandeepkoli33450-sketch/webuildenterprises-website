@@ -17,7 +17,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  const launcher=root.querySelector('.wbt-chat-launcher'),panel=root.querySelector('.wbt-chat-panel'),close=root.querySelector('.wbt-chat-close');
  const options=root.querySelector('.wbt-chat-options'),help=root.querySelector('.wbt-chat-help'),form=root.querySelector('.wbt-chat-form');
  const service=form.querySelector('[name="service"]'),serviceSelect=form.querySelector('[name="wbt_chat_service"]'),serviceLabel=form.querySelector('.wbt-chat-service-label');
- const setOpen=open=>{panel.hidden=!open;panel.setAttribute('aria-hidden',String(!open));launcher.setAttribute('aria-expanded',String(open));root.classList.toggle('is-open',open);if(open)close.focus();else launcher.focus();};
+ const mascot=root.querySelector('.wbt-bot-image');
+ const waveMascot=()=>{if(!mascot)return;mascot.classList.remove('is-waving');void mascot.offsetWidth;mascot.classList.add('is-waving');};
+ if(mascot)mascot.addEventListener('animationend',()=>mascot.classList.remove('is-waving'));
+ const setOpen=open=>{panel.hidden=!open;panel.setAttribute('aria-hidden',String(!open));launcher.setAttribute('aria-expanded',String(open));root.classList.toggle('is-open',open);waveMascot();if(open)close.focus();else launcher.focus();};
  const showOptions=()=>{options.hidden=false;help.hidden=true;form.hidden=true;};
  launcher.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false));
  root.querySelectorAll('[data-chat-mode]').forEach(button=>button.addEventListener('click',()=>{
