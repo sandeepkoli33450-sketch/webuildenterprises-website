@@ -286,7 +286,7 @@ function wbt_render_visitor_assistant(){
  ?>
  <div class="wbt-chat" id="wbt-chat">
   <button class="wbt-chat-launcher" type="button" aria-expanded="false" aria-controls="wbt-chat-panel" aria-label="Open Webuildtogether assistant">
-   <span class="wbt-bot" aria-hidden="true"><span class="wbt-bot-antenna"></span><span class="wbt-bot-eye wbt-bot-eye-left"></span><span class="wbt-bot-eye wbt-bot-eye-right"></span><span class="wbt-bot-cheek wbt-bot-cheek-left"></span><span class="wbt-bot-cheek wbt-bot-cheek-right"></span><span class="wbt-bot-mouth"></span><span class="wbt-bot-arm wbt-bot-arm-left"></span><span class="wbt-bot-arm wbt-bot-arm-right"></span></span>
+   <img class="wbt-bot-image" src="<?php echo esc_url(get_template_directory_uri().'/assets/images/chatbot-mascot.svg'); ?>" alt="" width="52" height="52" aria-hidden="true">
    <span class="wbt-chat-launcher-label">Need a hand?</span>
   </button>
   <section class="wbt-chat-panel" id="wbt-chat-panel" aria-label="Webuildtogether visitor assistant" aria-hidden="true" hidden>
