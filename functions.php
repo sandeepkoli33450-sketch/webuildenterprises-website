@@ -319,28 +319,3 @@ function wbt_render_visitor_assistant(){
  <?php
 }
 add_action('wp_footer','wbt_render_visitor_assistant',5);
-
-
-/* WBT Demo Suite page bootstrap — versioned release v1.0.0. Create demo routes once. */
-function wbt_register_demo_suite_pages(){
- if(get_option('wbt_demo_suite_pages_v1')) return;
- $parent=get_page_by_path('demos');
- if(!$parent){
-  $parent_id=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'Website Demos','post_name'=>'demos','post_content'=>'Explore our interactive website demonstrations.']);
-  if(is_wp_error($parent_id)||!$parent_id) return;
- } else {$parent_id=(int)$parent->ID;}
- $pages=[
-  ['ecommerce','E-commerce Demo'],
-  ['news-portal','News Portal Demo'],
-  ['creative-agency','Creative Agency Demo'],
- ];
- foreach($pages as $item){
-  $path='demos/'.$item[0];
-  if(!get_page_by_path($path)){
-   wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>$item[1],'post_name'=>$item[0],'post_parent'=>$parent_id,'post_content'=>'']);
-  }
- }
- update_option('wbt_demo_suite_pages_v1',1,false);
- flush_rewrite_rules(false);
-}
-add_action('admin_init','wbt_register_demo_suite_pages');
