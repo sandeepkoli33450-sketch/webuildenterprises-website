@@ -248,15 +248,3 @@ img { height:auto; }
 @keyframes wbt-mascot-wave{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-8deg) translateY(-2px)}45%{transform:rotate(7deg) translateY(-4px)}70%{transform:rotate(-5deg) translateY(-1px)}}
 @media(max-width:560px){#wbt-chat .wbt-chat-launcher{min-width:78px;padding:3px 7px 6px!important}#wbt-chat .wbt-mascot-wrap{width:72px;height:72px;flex-basis:72px}#wbt-chat .wbt-chat-launcher-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#wbt-chat.is-open .wbt-mascot-wrap{animation:none}}
-
-
-/* Portfolio: supplied responsive client website previews. */
-.project-showcase-grid{align-items:stretch}
-.project-showcase-card{display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.project-preview-link{display:block;overflow:hidden;border-radius:16px;background:#eaf5fa;aspect-ratio:1/1;}
-.project-preview-image{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .45s ease,filter .45s ease}
-.project-showcase-card:hover .project-preview-image{transform:scale(1.035);filter:saturate(1.06)}
-.project-showcase-card h3,.project-showcase-card p{margin-top:0;margin-bottom:0}
-.project-note{display:block;margin-top:auto;padding-top:8px;color:#536579;font-size:.82rem;font-weight:700}
-@media(max-width:760px){.project-showcase-grid{grid-template-columns:1fr}.project-preview-link{aspect-ratio:1.05/1}.project-preview-image{aspect-ratio:1.05/1}}
-@media(prefers-reduced-motion:reduce){.project-preview-image{transition:none}}
