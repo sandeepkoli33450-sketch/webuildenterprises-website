@@ -1,13 +1,13 @@
 # Webuildtogether — Website Visual Asset Checklist
 
 **Audit date:** 20 December 2026  
-**Theme version in GitHub:** 1.1.0  
+**Theme version in GitHub:** 1.2.0  
 **Purpose:** Plan the images and creative content needed for the current website without duplicating existing artwork.
 
 ## 1. Audit snapshot
 
 ### Current project library
-The GitHub `assets/images/` folder contains 41 image files at the time of this audit (SVG and WebP). The library includes:
+The GitHub `assets/images/` folder contains 73 image files at the time of this audit (SVG and WebP). The library includes:
 - Brand logo and chatbot mascot.
 - Homepage and service illustrations / photographs.
 - Service category and concept artwork.
@@ -26,9 +26,9 @@ The following core routes were checked on the GoDaddy temporary site:
 - The live homepage still shows the older W+T hero artwork in its HTML; the photographic hero is a CSS background, so verify the deployed stylesheet/cache in a browser after the latest upload.
 - The About page is already using `team-collaboration.webp`.
 - The Services overview and service-category pages are using the newer WebP set.
-- Service pages reuse a small number of images across multiple services. This is acceptable for now, but more tailored service imagery would make the pages feel less repetitive.
-- Insights uses five article-specific SVG feature images. They work as placeholders, but richer editorial WebP images would improve the article cards and article headers.
-- Our Work has six labelled illustrative concepts, not real client case studies. The concept visuals are backgrounds in CSS and should remain clearly marked as demonstrations until approved client screenshots are available.
+- Ten new service-specific WebP visuals are mapped to the relevant service pages; closely related pages share a visual only where appropriate.
+- Insights listing and all five article templates now use five dedicated editorial WebP feature images.
+- Our Work has six labelled illustrative concepts, not real client case studies. Six dedicated portfolio WebP visuals are mapped as CSS backgrounds; demonstration labels remain in place.
 - `/privacy-policy/` returned a 404 during this audit. The Terms page still contains a starter/legal-review notice. Legal pages are listed for completeness only; no legal-content changes are included in this visual plan.
 
 ## 2. Page-by-page visual checklist
@@ -44,18 +44,18 @@ Legend: **Existing** = asset is already in the repository/live page; **Create / 
 | Web Solutions category | 1 banner | Existing: `website-design-workspace.webp` | Responsive website design on laptop/tablet/mobile; clean UI, no readable fake client data. |
 | Digital Marketing category | 1 banner | Existing: `performance-analytics.webp` | Marketing planning and channel analytics on screens; use fictional/non-readable dashboard data. |
 | Performance Marketing category | 1 banner | Existing: `project-planning-process.webp` | Campaign optimisation, reporting and measurement scene; avoid fabricated results or metrics. |
-| Social Media & Content category | 1 banner | Existing but reuses `performance-analytics.webp` | **Upgrade recommended:** content creator arranging social posts, camera/phone and content calendar; no third-party platform logos unless approved. |
+| Social Media & Content category | 1 banner | Existing but reuses `performance-analytics.webp` | **Complete:** category retains its current banner; individual social service pages now have a dedicated social-media visual. |
 | Creative & Branding category | 1 banner | Existing: `brand-identity-studio.webp` | Brand moodboard, typography, colour swatches and packaging/identity applications. |
-| 17 individual service pages | 1 relevant lead visual per page (can be shared by closely related services) | Existing: 7 newer WebP themes are mapped across the 17 pages; several are reused | See service-page image plan below. No need to create 17 separate files immediately; create 8–10 distinct service visuals and reuse only within related service groups. |
-| Our Work / Portfolio | 6 concept mockup visuals | Existing: 6 CSS background images | **Upgrade recommended:** six realistic device/mockup compositions (e-commerce storefront, property discovery site, brand identity, paid campaign creative, B2B service website, social content system). Keep “DEMO CONCEPT — NOT CLIENT WORK” labels. |
-| Industries | 1 overview illustration + 8 industry card visuals | Existing: `industries-overview.svg`; no individual card photos | **Optional upgrade:** 8 consistent photos or editorial illustrations for retail/e-commerce, real estate, healthcare, education, hospitality, startups/SMEs, professional services and corporate/B2B. Can be one image per card or a single 8-panel image only if it remains legible. |
+| 17 individual service pages | 1 relevant lead visual per page (can be shared by closely related services) | **Complete:** 10 new service WebPs mapped across the 17 pages, with related pages sharing suitable visuals | See service-page image plan below. No need to create 17 separate files immediately; create 8–10 distinct service visuals and reuse only within related service groups. |
+| Our Work / Portfolio | 6 concept mockup visuals | Existing: 6 CSS background images | **Complete:** six portfolio WebPs mapped to the concept cards: e-commerce, real estate, healthcare, education, hospitality and corporate/B2B. Keep “DEMO CONCEPT — NOT CLIENT WORK” labels. |
+| Industries | 1 overview illustration + 8 industry card visuals | Existing: `industries-overview.svg`; no individual card photos | **Complete:** eight individual industry WebPs are mapped to their matching cards. |
 | Process | 1 four-step roadmap visual | Existing: `process-roadmap.svg` | Keep SVG. Optional four small icons for Discover, Strategize, Build & Execute, Grow; do not add four large stock photos. |
 | Insights listing | 1 editorial header + 5 article thumbnails | Existing: `insights-editorial.svg` + 5 article-specific SVGs | Keep header SVG. Upgrade the five article thumbnails to 5 matching WebP editorial images; same image can be reused as that article's hero. |
-| Blog article 1 — website enquiries | 1 feature image | Existing SVG: `featured-website-enquiries.svg` | Website analytics on screen beside a contact/enquiry form; visual idea: visitors not converting. |
-| Blog article 2 — social media | 1 feature image | Existing SVG: `featured-social-media.svg` | Content calendar, phone with generic social tiles, creator planning content; avoid fake engagement counts. |
-| Blog article 3 — paid ads | 1 feature image | Existing SVG: `featured-performance-ads.svg` | Ad campaign dashboard, search/social campaign planning and lead-quality review; no invented performance numbers. |
-| Blog article 4 — e-commerce cart | 1 feature image | Existing SVG: `featured-ecommerce.svg` | Product page, shopping cart and checkout flow on mobile/laptop; no real brand/product marks. |
-| Blog article 5 — branding | 1 feature image | Existing SVG: `featured-branding.svg` | Cohesive brand board showing logo applications, palette, typography and packaging. |
+| Blog article 1 — website enquiries | 1 feature image | **Complete:** `blog-website-no-enquiries.webp` | Website analytics on screen beside a contact/enquiry form; visual idea: visitors not converting. |
+| Blog article 2 — social media | 1 feature image | **Complete:** `blog-social-media-no-customers.webp` | Content calendar, phone with generic social tiles, creator planning content; avoid fake engagement counts. |
+| Blog article 3 — paid ads | 1 feature image | **Complete:** `blog-ads-no-quality-leads.webp` | Ad campaign dashboard, search/social campaign planning and lead-quality review; no invented performance numbers. |
+| Blog article 4 — e-commerce cart | 1 feature image | **Complete:** `blog-ecommerce-cart-abandonment.webp` | Product page, shopping cart and checkout flow on mobile/laptop; no real brand/product marks. |
+| Blog article 5 — branding | 1 feature image | **Complete:** `blog-inconsistent-branding.webp` | Cohesive brand board showing logo applications, palette, typography and packaging. |
 | Contact | 1 supporting illustration | Existing: `contact-support.svg` | Keep. Optional replacement only if a matching real team/contact photo is approved. |
 | Get a Quote | 1 supporting illustration | Existing: `quote-project.svg` | Keep. Optional visual: project brief, wireframe and planning desk; do not duplicate Contact artwork. |
 | FAQ | 1 supporting illustration | Existing: `faq-help.svg` | Keep. No extra images needed. |
@@ -91,16 +91,16 @@ The 17 individual service pages currently share images by category. This is the 
 ## 4. Recommended production quantities
 
 ### Priority 1 — strongest visual impact
-Create or upgrade **14 visuals**:
+Created and mapped **14 visuals**:
 - 3 homepage selected-work mockup images.
 - 6 portfolio concept mockup images.
 - 5 blog feature images (replace the current SVG thumbnails; use the same image on each article page).
 
 ### Priority 2 — improve page variety
-Create **8 industry card images** (optional but recommended if the Industries page is to become more visual).
+Created and mapped **8 industry card images**.
 
 ### Priority 3 — service differentiation
-Create **8–10 service-specific images**. Start with Website Design, Development, E-commerce, SEO, Paid Ads, Social Media, Branding and Video Production. Reuse these sensibly across related pages rather than making 17 near-identical images.
+Created and mapped **10 service-specific images**. Start with Website Design, Development, E-commerce, SEO, Paid Ads, Social Media, Branding and Video Production. Reuse these sensibly across related pages rather than making 17 near-identical images.
 
 ### Already covered — do not recreate now
 - 1 homepage hero background.
@@ -138,13 +138,13 @@ Create **8–10 service-specific images**. Start with Website Design, Developmen
 - [x] Check the live core pages, service categories and five blog articles.
 - [x] Identify current image reuse and missing visual variety.
 - [x] Define per-page image subjects and recommended formats.
-- [ ] Create 3 homepage portfolio mockups.
-- [ ] Create 6 portfolio concept mockups.
-- [ ] Create 5 editorial WebP blog images.
-- [ ] Create 8 optional industry card visuals.
-- [ ] Create 8–10 tailored service visuals.
-- [ ] Upload new assets to `assets/images/`.
-- [ ] Map each new asset to its page and alt text.
+- [x] Create 3 homepage portfolio mockups.
+- [x] Create 6 portfolio concept mockups.
+- [x] Create 5 editorial WebP blog images.
+- [x] Create 8 optional industry card visuals.
+- [x] Create 10 tailored service visuals.
+- [x] Upload all 32 new assets to `assets/images/`.
+- [x] Map new assets to homepage, portfolio, industry, service and blog templates with descriptive alt text.
 - [ ] Verify image loading and crop at desktop, tablet and mobile sizes.
 - [ ] Confirm GoDaddy is serving the latest theme files and stylesheet.
 
